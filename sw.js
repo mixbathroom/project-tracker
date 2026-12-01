@@ -2,9 +2,9 @@
    - หน้าแอป (index.html): ดึงจากเน็ตก่อนเสมอ → ได้เวอร์ชันล่าสุดทุกครั้งที่ออนไลน์, ออฟไลน์ใช้ตัวที่เก็บไว้
    - ไอคอน / ฟอนต์ / ไลบรารี: เก็บไว้ในเครื่อง โหลดเร็ว
    - ข้อมูล Firebase (Firestore): ไม่แตะต้อง ปล่อยให้วิ่งตรง */
-const CACHE = "beger-pt-v1.1.0";
+const CACHE = "beger-pt-v1.1.1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
+  "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png", "./favicon-32.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
