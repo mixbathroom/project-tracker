@@ -2,7 +2,16 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ===== ติดตั้งเป็นแอป (PWA) ===== -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2E3192">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Project">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
 <title>Beger Project Tracker – บันทึกงานโครงการ</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -296,12 +305,23 @@ nav .mute{color:#C9CBF0!important}
   .cs-desk{display:none!important}.cs-mob{display:block}
   .cs-pj{flex-wrap:wrap}.cs-pv{width:auto}
 }
+/* ===== แอป (PWA) ===== */
+header{padding-top:calc(12px + env(safe-area-inset-top))!important}
+.lg{padding-top:calc(56px + env(safe-area-inset-top))!important}
+.inst{display:none}
+.inst.show{display:inline-flex}
+.lg-inst{margin-top:10px;height:46px;width:100%;border-radius:12px;border:1.5px solid #4A4F9C;background:transparent;color:#fff;font-weight:500;align-items:center;justify-content:center;gap:8px}
+.lg-inst:hover{background:rgba(255,255,255,.08);border-color:#8E92F0}
+.ios-steps{margin:10px 0 0;padding-left:20px;line-height:2}
+.ios-steps b{color:var(--blue)}
+@media(display-mode:standalone){.inst{display:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><span class="logo" role="img" aria-label="สีเบเยอร์ Beger"></span><h1>Project Tracker<span class="ver" id="hdrVer"></span><small>ระบบบันทึกและติดตามงานโครงการ · MDT</small></h1></div>
   <span class="who" id="who"></span>
+  <button class="sm inst" id="btnInstall" title="ติดตั้งเป็นแอปบนเครื่องนี้">📲 ติดตั้งแอป</button>
   <button class="sm" id="btnLogout" style="display:none">ออกจากระบบ</button>
 </header>
 <nav id="nav" style="display:none"></nav>
@@ -324,7 +344,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.0.7";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.1.0";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -472,10 +492,12 @@ function renderLogin(){
         <div><label for="lgName">ชื่อ PC</label><select id="lgName"><option value="">-- เลือกสาขาก่อน --</option></select></div></div>
       <div id="adFields" style="display:none"><div><label for="lgPin">PIN ทีมงาน</label><input id="lgPin" type="password" inputmode="numeric" placeholder="••••"></div></div>
       <button type="button" class="lg-go" id="lgGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span id="lgGoTxt">เข้าสู่ระบบ</span></button>
+      <button type="button" class="lg-inst inst" id="lgInstall">📲 ติดตั้งเป็นแอปบนมือถือ</button>
     </div>
     <div class="lg-conn"><i class="${Store.mode==="firebase"?"":"off"}"></i>${Store.mode==="firebase"?"เชื่อมต่อฐานข้อมูลออนไลน์":"โหมดทดลอง: ข้อมูลเก็บในเครื่องนี้ · PIN ทดลอง 1234"}</div>
     <div class="lg-stat"><div><b>${fmt(nPC)}</b><span>PC ทั่วประเทศ</span></div><div><b>${fmt(nBr)}</b><span>สาขา</span></div><div><b>${fmt(Object.keys(MASTER).length)}</b><span>ห้าง / กลุ่ม</span></div></div>
   </div>`;
+  pwaRefresh();
   let role="pc";
   document.querySelectorAll("#roleChips .chip").forEach(c=>c.onclick=()=>{
     document.querySelectorAll("#roleChips .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");role=c.dataset.r;
@@ -952,6 +974,27 @@ function exportXls(){
     navigator.clipboard.writeText(tsv).then(()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้ → คัดลอกตารางแล้ว วางใน Excel ได้เลย"),()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้"));
   }
 }
+
+/* ================= แอป (PWA): ติดตั้ง + ทำงานออฟไลน์ ================= */
+let pwaPrompt=null;
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function pwaRefresh(){
+  const can=!isStandalone()&&(pwaPrompt||isIOS());
+  document.querySelectorAll(".inst").forEach(b=>{b.classList.toggle("show",!!can);b.onclick=pwaInstall;});
+}
+async function pwaInstall(){
+  if(pwaPrompt){ pwaPrompt.prompt(); const r=await pwaPrompt.userChoice; pwaPrompt=null; pwaRefresh(); if(r.outcome==="accepted")toast("ติดตั้งแอปแล้ว ✅ ดูไอคอน Project บนหน้าจอ"); return; }
+  if(isIOS()) openModal(`<div class="flex"><h2 style="margin:0;flex:1">ติดตั้งแอปบน iPhone / iPad</h2><button class="sm" onclick="closeModal()">✕</button></div>
+    <ol class="ios-steps"><li>เปิดหน้านี้ด้วย <b>Safari</b></li><li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่าง</li><li>เลื่อนหา <b>"เพิ่มไปยังหน้าจอโฮม"</b> (Add to Home Screen)</li><li>แตะ <b>เพิ่ม</b> มุมขวาบน</li></ol>
+    <p class="mute">จากนั้นเปิดแอปจากไอคอน <b>Project</b> บนหน้าจอได้เลย</p>`);
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pwaPrompt=e;pwaRefresh();});
+window.addEventListener("appinstalled",()=>{pwaPrompt=null;pwaRefresh();});
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e)));
+}
+pwaRefresh();
 
 Store.init().then(boot);
 </script>
