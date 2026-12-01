@@ -240,7 +240,10 @@ nav .mute{color:#C9CBF0!important}
 .cs-det td{background:#FAFBFE;padding:4px 16px 12px 28px}
 .cs-pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:0 28px}
 .cs-pj{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);font-size:14px;cursor:pointer;border-radius:8px}
-.cs-pj:hover{background:#fff}
+.cs-pj{background:#F6F7FC;border:none!important;border-radius:14px;padding:11px 36px 11px 14px!important;margin-top:8px;position:relative;transition:background .12s}
+.cs-pj::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:24px;color:#9AA0C4}
+.cs-pj:hover,.cs-pj:active{background:#ECEDFA}
+.cs-det .cs-pl{gap:0 12px}
 .cs-pv{width:90px;text-align:right;white-space:nowrap}
 .cs-new{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#FFF3D6;color:#8a5a00;margin-left:6px}
 .cs-bar{height:10px;background:#EEF2F8;border-radius:999px;overflow:hidden;flex:1}
@@ -344,9 +347,16 @@ nav .mute{color:#C9CBF0!important}
   .cs-f select{font-size:14px;padding:10px 8px}
   .cs-f{grid-template-columns:1fr 1fr}
   .cs-desk{display:none!important}.cs-mob{display:block}
-  .cs-pj{flex-wrap:wrap}.cs-pv{width:auto}
+  .cs-mc .cs-pl{display:block!important;padding:4px 12px 12px!important}
+  .cs-mc .cs-pj{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"i v" "i s";gap:2px 10px;align-items:center}
+  .cs-mc .cs-pj>div:first-child{grid-area:i}.cs-mc .cs-pj>.badge{grid-area:s;justify-self:end}
+  .cs-mc .cs-pj>.cs-pv{grid-area:v;width:auto!important;font-size:15.5px}
 }
 /* ===== แอป (PWA) ===== */
+#btnSyncH{display:none;padding:6px 10px;font-size:15px;line-height:1}
+#btnSyncH.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){ #btnSyncH.on{display:inline-flex} nav #btnSync{display:none!important} header{gap:8px!important} header .brand h1{font-size:14px} header .brand h1 small{font-size:10.5px} header button.sm{padding:6px 9px;font-size:12px} header .ver{display:none} }
 header{padding-top:calc(12px + env(safe-area-inset-top))!important}
 .lg{padding-top:calc(56px + env(safe-area-inset-top))!important}
 .inst{display:none}
@@ -386,6 +396,7 @@ header{padding-top:calc(12px + env(safe-area-inset-top))!important}
   <div class="brand"><span class="logo" role="img" aria-label="สีเบเยอร์ Beger"></span><h1>Project Tracker<span class="ver" id="hdrVer"></span><small>ระบบบันทึกและติดตามงานโครงการ · MDT</small></h1></div>
   <span class="who" id="who"></span>
   <button class="sm inst" id="btnInstall" title="ติดตั้งเป็นแอปบนเครื่องนี้">📲 ติดตั้งแอป</button>
+  <button class="sm" id="btnSyncH" title="ดึงข้อมูลล่าสุด" aria-label="รีเฟรช">🔄</button>
   <button class="sm" id="btnLogout" style="display:none">ออกจากระบบ</button>
 </header>
 <nav id="nav" style="display:none"></nav>
@@ -408,7 +419,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.2.1";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.3.0";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -542,7 +553,7 @@ try{ user=JSON.parse(sessionStorage.getItem("beger_pt_user")||"null"); }catch(e)
 if(user&&user.role==="admin") view="dash";
 
 function renderLogin(){
-  $("#nav").style.display="none";$("#btnLogout").style.display="none";$("#who").textContent="";
+  $("#nav").style.display="none";$("#btnLogout").style.display="none";$("#btnSyncH").classList.remove("on");$("#who").textContent="";
   document.body.classList.add("is-login");
   const nPC=Object.values(MASTER).reduce((a,c)=>a+Object.values(c).reduce((x,b)=>x+b.p.length,0),0);
   const nBr=Object.values(MASTER).reduce((a,c)=>a+Object.keys(c).length,0);
@@ -599,13 +610,13 @@ async function boot(){
   if(!Store.synced){ try{ await Store.sync(); }catch(e){ console.error(e); toast("โหลดข้อมูลไม่สำเร็จ ใช้ข้อมูลล่าสุดในเครื่อง"); } }
   data=Store.list();
   $("#who").textContent=(user.role==="admin"?"👔 ":"🧑‍🔧 ")+user.name+(user.role==="pc"?" · "+user.branch:"");
-  $("#btnLogout").style.display="";
+  $("#btnLogout").style.display="";$("#btnSyncH").classList.add("on");
   const tabs=[["form","➕","บันทึกโครงการ","บันทึก"],["list","📁","รายการโครงการ","รายการ"],["follow","⏰","ต้องตามด่วน","ต้องตาม"],["dash","📊","Dashboard","สรุป"]].concat(user.role==="admin"?[["chain","🏬","สรุปรายห้าง","รายห้าง"]]:[]);
   $("#nav").style.display="flex";
   $("#nav").innerHTML=tabs.map(([k,ic,t,ts])=>`<button data-v="${k}" class="${view===k?"on":""}"><span class="ic">${ic}</span><span class="tl">${t}</span><span class="ts">${ts}</span>${k==="follow"&&followList().length?`<span class="nb">${fmt(followList().length)}</span>`:""}</button>`).join("");
   $("#nav").insertAdjacentHTML("beforeend",`<button id="btnSync" style="margin-left:auto" title="ดึงข้อมูลล่าสุดจากเซิร์ฟเวอร์"><span class="ic">🔄</span><span class="tl">รีเฟรช <span class="mute" style="font-weight:400">${Store.lastSyncAt?Store.lastSyncAt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}):""}</span></span><span class="ts">รีเฟรช</span></button>`);
   document.querySelectorAll("#nav button[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;boot();});
-  $("#btnSync").onclick=async()=>{ Store.synced=false; await boot(); toast(Store.mode==="firebase"?`อัปเดตแล้ว (${Store.lastReads} รายการใหม่)`:"อัปเดตแล้ว"); };
+  $("#btnSync").onclick=$("#btnSyncH").onclick=()=>doSync(true);
   $("#app").style.maxWidth=view==="chain"?"1380px":"";
   ({form:renderForm,list:renderList,follow:renderFollow,dash:renderDash,chain:renderChain})[view]();
 }
@@ -1042,6 +1053,20 @@ function exportXls(){
     navigator.clipboard.writeText(tsv).then(()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้ → คัดลอกตารางแล้ว วางใน Excel ได้เลย"),()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้"));
   }
 }
+
+/* ================= ดึงข้อมูลล่าสุด ================= */
+let syncing=false;
+async function doSync(showToast){
+  if(syncing||!user)return; syncing=true; const hb=$("#btnSyncH"); if(hb)hb.classList.add("spin");
+  try{ Store.synced=false; await boot(); if(showToast)toast(Store.mode==="firebase"?`อัปเดตแล้ว (${Store.lastReads} รายการใหม่)`:"อัปเดตแล้ว"); }
+  finally{ syncing=false; const h=$("#btnSyncH"); if(h)h.classList.remove("spin"); }
+}
+/* กลับมาเปิดแอปอีกครั้ง (สลับจากแอปอื่น) และข้อมูลเก่ากว่า 5 นาที → ดึงใหม่ให้อัตโนมัติ
+   ยกเว้นตอนกำลังกรอกฟอร์มหรือเปิดหน้าต่างรายละเอียดอยู่ เพื่อไม่ให้ข้อมูลที่พิมพ์หาย */
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible"||!user||view==="form"||$("#modal").classList.contains("show"))return;
+  if(!Store.lastSyncAt||Date.now()-Store.lastSyncAt>5*60*1000) doSync(false);
+});
 
 /* ================= แอป (PWA): ติดตั้ง + ทำงานออฟไลน์ ================= */
 let pwaPrompt=null;
