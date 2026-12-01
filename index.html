@@ -193,6 +193,109 @@ nav .mute{color:#C9CBF0!important}
   nav button,nav button:hover{background:transparent;color:#6A6F90}
   nav button.on{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(237,27,36,.3)}
 }
+/* ===== สรุปรายห้าง ===== */
+.cs-f{display:grid;grid-template-columns:2fr 1.5fr 1.5fr 1.2fr;gap:0 14px}
+.cs-f label{margin-top:0}
+.cs-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
+.cs-t td,.cs-t th{padding:9px 12px;vertical-align:middle}
+/* ตรึงหัวตาราง + คอลัมน์สาขา + แถวรวม */
+.cs-wrap{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}
+.cs-t thead th{position:sticky;top:0;z-index:3}
+.cs-fix thead tr:first-child th{height:34px;padding-top:6px;padding-bottom:6px}
+.cs-fix thead tr:nth-child(2) th{top:34px}
+.cs-t tfoot td{position:sticky;bottom:0;z-index:2;box-shadow:inset 0 1px 0 var(--line)}
+.cs-fix tbody td:first-child,.cs-fix tfoot td:first-child,.cs-fix thead th:first-child{position:sticky;left:0;box-shadow:inset -1px 0 0 var(--line)}
+.cs-fix tbody td:first-child{z-index:1;background:#fff}
+.cs-fix thead th:first-child{z-index:5}
+.cs-fix thead tr:nth-child(2) th:first-child{background:#F7F9FC}
+.cs-fix tfoot td:first-child{z-index:4}
+.cs-fix .cs-r:hover td:first-child,.cs-fix .cs-r.sel td:first-child{background:var(--blue-l)}
+.cs-fix tbody tr.cs-det td{position:static;box-shadow:none}
+.cs-fix{table-layout:fixed;min-width:1180px}
+.cs-t .num b{display:block;font-size:15px;font-weight:600}
+.cs-t .num i,.cs-mc i{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.cs-z{color:#C3C7D9!important}
+.cs-up,.cs-up i{color:var(--ok)!important;font-weight:600}.cs-dn,.cs-dn i{color:var(--bad)!important;font-weight:600}
+.cs-grp{text-align:center!important;background:var(--blue-l)!important;color:var(--blue-d)!important;font-weight:600!important;border-bottom:none!important;padding:6px!important}
+.cs-blank{background:#fff!important;border-bottom:none!important}
+.cs-gap{padding:0!important;background:#fff!important;border-bottom:none!important}
+.cs-cm{color:var(--blue-d)!important;font-weight:600!important}
+.cs-r{cursor:pointer}.cs-r:hover{background:var(--blue-l)}
+.cs-r.sel{background:var(--blue-l);box-shadow:inset 4px 0 0 var(--blue)}
+.cs-t tfoot td{background:#F7F9FC;font-weight:600;border-bottom:none}
+.cs-bn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-sub{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:14px}
+.cs-chev{display:inline-block;width:14px;color:var(--mute);transition:.15s}
+.cs-r.sel .cs-chev{transform:rotate(90deg);color:var(--blue)}
+.cs-none{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:999px;background:var(--red-l);color:var(--bad);font-weight:600;margin-left:8px;vertical-align:1px}
+.cs-det td{background:#FAFBFE;padding:4px 16px 12px 28px}
+.cs-pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:0 28px}
+.cs-pj{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);font-size:14px;cursor:pointer;border-radius:8px}
+.cs-pj:hover{background:#fff}
+.cs-pv{width:90px;text-align:right;white-space:nowrap}
+.cs-new{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#FFF3D6;color:#8a5a00;margin-left:6px}
+.cs-bar{height:10px;background:#EEF2F8;border-radius:999px;overflow:hidden;flex:1}
+.cs-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5B5FC7);border-radius:999px}
+.cs-line{background:#06C755!important;color:#fff!important;border:none!important}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.cs-mob{display:none}
+/* ===== B2: กล่องกลุ่มเส้นจาง ===== */
+.cs-fix{--bx:rgba(46,49,146,.08);--rl:rgba(46,49,146,.06)}
+.cs-fix td,.cs-fix th{border-bottom:none!important}
+.cs-fix thead tr:nth-child(2) th{background:#F7F8FC}
+.cs-fix .cs-go{background:#E3ECFB!important;color:#1D4E9E!important;border-radius:10px 10px 0 0}
+.cs-fix .cs-gw{background:#DFF3E7!important;color:#0E7A3D!important;border-radius:10px 0 0 0}
+.cs-fix .cs-gl{background:#FBE3E3!important;color:#B4141A!important;border-radius:0 10px 0 0}
+.cs-fix .cs-gn{background:#ECEDFA!important;color:var(--blue-d)!important;border-radius:10px 10px 0 0}
+.cs-fix :is(tbody tr.cs-r td,tfoot td,thead tr:nth-child(2) th){--l:0 0 0 transparent;--r:0 0 0 transparent;--t:0 0 0 transparent;--b:inset 0 -1px 0 var(--rl);box-shadow:var(--l),var(--r),var(--t),var(--b)}
+.cs-fix :is(tbody tr.cs-r td,tfoot td,thead tr:nth-child(2) th):is(:nth-child(2),:nth-child(7),:nth-child(10)){--l:inset 1px 0 0 var(--bx)}
+.cs-fix :is(tbody tr.cs-r td,tfoot td,thead tr:nth-child(2) th):is(:nth-child(5),:nth-child(8),:nth-child(12)){--r:inset -1px 0 0 var(--bx)}
+.cs-fix tfoot td{--t:inset 0 1px 0 rgba(46,49,146,.10)}
+.cs-fix tfoot td:is(:nth-child(n+2):nth-child(-n+5),:nth-child(7),:nth-child(8),:nth-child(n+10):nth-child(-n+12)){--b:inset 0 -1px 0 var(--bx)}
+.cs-fix tfoot td:last-child{--t:0 0 0 transparent;--b:0 0 0 transparent}
+.cs-fix .cs-gap{box-shadow:none!important;background:#fff!important}
+.cs-fix thead tr:first-child th.cs-go,.cs-fix thead tr:first-child th.cs-gn{box-shadow:inset 1px 0 0 var(--bx),inset -1px 0 0 var(--bx),inset 0 1px 0 var(--bx)}
+.cs-fix thead tr:first-child th.cs-gw{box-shadow:inset 1px 0 0 var(--bx),inset 0 1px 0 var(--bx)}
+.cs-fix thead tr:first-child th.cs-gl{box-shadow:inset -1px 0 0 var(--bx),inset 0 1px 0 var(--bx)}
+.cs-fix tbody tr.cs-r td:first-child,.cs-fix thead tr:nth-child(2) th:first-child{box-shadow:inset -1px 0 0 var(--line),inset 0 -1px 0 #EEF0F5}
+.cs-fix tfoot td:first-child{box-shadow:inset -1px 0 0 var(--line),inset 0 1px 0 rgba(46,49,146,.10)}
+.cs-fix tbody tr.cs-r td:last-child{box-shadow:inset 0 -1px 0 #EEF0F5}
+.cs-fix tfoot td{background:#F7F8FC}
+.cs-fix .cs-r:hover td:not(.cs-gap){filter:brightness(.97)}
+.cs-fix .cs-r.sel td:first-child{box-shadow:inset 4px 0 0 var(--blue),inset -1px 0 0 var(--line)}
+.cs-sort{cursor:pointer;user-select:none;white-space:nowrap}
+.cs-sort:hover{color:var(--blue)!important}
+.cs-sort.on{color:var(--blue-d)!important;font-weight:600!important}
+.cs-ar{font-size:10px;margin-left:3px;opacity:.45}
+.cs-sort.on .cs-ar{opacity:1;color:var(--red)}
+.cs-pcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0 6px;font-size:13px}
+.cs-pc{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.cs-pc b{font-weight:600;color:var(--blue);margin-left:2px}
+.cs-pc.none b{color:var(--bad)}
+.cs-pc{cursor:pointer;transition:.12s}
+.cs-pc:hover{border-color:var(--blue);background:var(--blue-l)}
+.cs-pc.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cs-pc.on b{color:#fff}
+.cs-pc.all{color:var(--mute);border-style:dashed}
+.cs-sum{background:#F4F5FC!important}
+.cs-t thead .cs-sum{background:#ECEDFA!important}
+.cs-gw{background:#E5F5EC!important;color:#11603a!important}
+.cs-gl{background:#FBE9E7!important;color:#c0392b!important}
+.cs-wait{background:#FFF3D6!important}
+.cs-wn{font-size:11px;font-weight:600;color:#8a5a00}
+.cs-waitk{display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFF3D6;border:1px solid #F0D48A;vertical-align:-1px}
+.cs-mc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.cs-mc.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,49,146,.1)}
+.cs-mc .cs-sub{padding-left:0}
+.cs-gp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.cs-gp div{background:#F7F9FC;border-radius:8px;padding:6px 8px;font-size:11.5px;color:var(--mute)}
+.cs-gp b{display:block;font-size:14px;font-weight:600}
+.cs-mc .cs-pl{grid-template-columns:1fr;margin-top:8px}
+@media(max-width:640px){
+  .cs-f{grid-template-columns:1fr 1fr}
+  .cs-desk{display:none!important}.cs-mob{display:block}
+  .cs-pj{flex-wrap:wrap}.cs-pv{width:auto}
+}
 </style>
 </head>
 <body>
@@ -221,7 +324,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.0.1";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.0.7";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -411,13 +514,14 @@ async function boot(){
   data=Store.list();
   $("#who").textContent=(user.role==="admin"?"👔 ":"🧑‍🔧 ")+user.name+(user.role==="pc"?" · "+user.branch:"");
   $("#btnLogout").style.display="";
-  const tabs=[["form","➕","บันทึกโครงการ","บันทึก"],["list","📁","รายการโครงการ","รายการ"],["follow","⏰","ต้องตามด่วน","ต้องตาม"],["dash","📊","Dashboard","สรุป"]];
+  const tabs=[["form","➕","บันทึกโครงการ","บันทึก"],["list","📁","รายการโครงการ","รายการ"],["follow","⏰","ต้องตามด่วน","ต้องตาม"],["dash","📊","Dashboard","สรุป"]].concat(user.role==="admin"?[["chain","🏬","สรุปรายห้าง","รายห้าง"]]:[]);
   $("#nav").style.display="flex";
   $("#nav").innerHTML=tabs.map(([k,ic,t,ts])=>`<button data-v="${k}" class="${view===k?"on":""}"><span class="ic">${ic}</span><span class="tl">${t}</span><span class="ts">${ts}</span>${k==="follow"&&followList().length?`<span class="nb">${fmt(followList().length)}</span>`:""}</button>`).join("");
   $("#nav").insertAdjacentHTML("beforeend",`<button id="btnSync" style="margin-left:auto" title="ดึงข้อมูลล่าสุดจากเซิร์ฟเวอร์"><span class="ic">🔄</span><span class="tl">รีเฟรช <span class="mute" style="font-weight:400">${Store.lastSyncAt?Store.lastSyncAt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}):""}</span></span><span class="ts">รีเฟรช</span></button>`);
   document.querySelectorAll("#nav button[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;boot();});
   $("#btnSync").onclick=async()=>{ Store.synced=false; await boot(); toast(Store.mode==="firebase"?`อัปเดตแล้ว (${Store.lastReads} รายการใหม่)`:"อัปเดตแล้ว"); };
-  ({form:renderForm,list:renderList,follow:renderFollow,dash:renderDash})[view]();
+  $("#app").style.maxWidth=view==="chain"?"1380px":"";
+  ({form:renderForm,list:renderList,follow:renderFollow,dash:renderDash,chain:renderChain})[view]();
 }
 const mine=()=>user.role==="admin"?data:data.filter(p=>p.pcCode===user.code);
 
@@ -653,6 +757,184 @@ function renderDash(){
   ${data.some(p=>p.demo)?`<div class="card"><div class="flex"><span class="mute">มีข้อมูลตัวอย่าง ${data.filter(p=>p.demo).length} รายการ (ชื่อลงท้าย "ตัวอย่าง")</span><button class="sm right" id="clrDemo" style="color:#c0392b">ลบข้อมูลตัวอย่าง</button></div></div>`:""}`:""}`;
   const cd=$("#clrDemo"); if(cd)cd.onclick=async()=>{ if(!cd.dataset.c){cd.dataset.c=1;cd.textContent="กดอีกครั้งเพื่อยืนยัน";return;}
     for(const p of data.filter(x=>x.demo)) await Store.del(p.id); toast("ลบข้อมูลตัวอย่างแล้ว"); boot(); };
+}
+
+/* ================= สรุปรายห้าง ================= */
+const CG=[["กำลังตาม","#0b5cad",OPEN],["ปิดได้","#1f8a4c",WON],["แพ้/ยกเลิก","#c0392b",["แพ้/ยกเลิก"]]];
+const WAIT_DAYS=14; // รออนุมัติค้างเกินกี่วันให้ขึ้นสีส้ม
+const cf={chain:"ดูโฮม",ym:"",sup:"",view:"all",sel:null,sk:"",sd:"desc",ska:"miss",sda:"desc",pc:""};
+/* ---- การเรียงตาราง: แตะหัวคอลัมน์ = มาก→น้อย, แตะซ้ำ = น้อย→มาก ---- */
+const csCnt=a=>[a.length,vsum(a)];
+const CS_SK={name:b=>b.branch,s0:b=>csCnt(b.s[0]),s1:b=>csCnt(b.s[1]),s2:b=>csCnt(b.s[2]),g0:b=>csCnt(b.g[0]),g1:b=>csCnt(b.g[1]),g2:b=>csCnt(b.g[2]),
+  prev:b=>csCnt(b.prev),cur:b=>csCnt(b.cur),d:b=>[b.cur.length-b.prev.length,vsum(b.cur)-vsum(b.prev)],last:b=>[b.last===null?1e9:b.last],pc:b=>[b.pcs.length]};
+const CS_SKA={name:r=>r.c,n:r=>[r.n],has:r=>[r.has],miss:r=>[r.n-r.has],pct:r=>[r.has/r.n],prev:r=>csCnt(r.prev),cur:r=>csCnt(r.cur),d:r=>[r.cur.length-r.prev.length,vsum(r.cur)-vsum(r.prev)]};
+function csCmp(fn,dir){return (a,b)=>{const x=fn(a),y=fn(b);let c=0;
+  if(typeof x==="string")c=x.localeCompare(y,"th"); else for(let i=0;i<x.length&&!c;i++)c=x[i]-y[i];
+  return dir==="asc"?c:-c;};}
+function csTh(label,key,cur,dir,cls,attr){const on=cur===key;
+  return `<th class="${cls===undefined?"num":cls} cs-sort ${on?"on":""}" data-sk="${key}" ${attr||""} title="แตะเพื่อเรียง มาก→น้อย / น้อย→มาก">${label}${on?`<span class="cs-ar">${dir==="asc"?"▲":"▼"}</span>`:""}</th>`;}
+function csBindSort(sel,kKey,dKey,redraw){document.querySelectorAll(sel+" th[data-sk]").forEach(th=>th.onclick=()=>{const k=th.dataset.sk;
+  if(cf[kKey]===k)cf[dKey]=cf[dKey]==="desc"?"asc":"desc"; else{cf[kKey]=k;cf[dKey]=k==="name"?"asc":"desc";} redraw();});}
+const prevYm=ym=>{const d=pd(ym+"-01");d.setMonth(d.getMonth()-1);return ymd(d).slice(0,7);};
+const mShort=ym=>thMonth(ym).split(" ")[0];
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?Math.round(n/1e3)+"K":fmt(n);
+const vsum=a=>a.reduce((s,p)=>s+(+p.value||0),0);
+function csBranches(){
+  const by={}; data.forEach(p=>{const k=p.chain+"|"+p.branch;(by[k]=by[k]||[]).push(p);});
+  const out=[], seen=new Set();
+  Object.entries(MASTER).forEach(([chain,brs])=>Object.entries(brs).forEach(([branch,sp])=>{const k=chain+"|"+branch;seen.add(k);
+    out.push({chain,branch,sup:sp.s||"",tel:sp.t||"",pcs:sp.p||[],ps:by[k]||[]});}));
+  Object.entries(by).forEach(([k,ps])=>{ if(seen.has(k))return; const p=ps[0];
+    out.push({chain:p.chain,branch:p.branch,sup:p.sup||"",tel:"",pcs:[...new Set(ps.map(x=>x.pcName))],ps}); });
+  const ym=cf.ym, pv=prevYm(ym), t=today();
+  out.forEach(b=>{
+    b.g=CG.map(g=>b.ps.filter(p=>g[2].includes(p.status)));
+    b.s=STATUSES.map(x=>b.ps.filter(p=>p.status===x.k));
+    b.waitOld=b.s[2].filter(p=>daysBetween(p.updatedAt||p.createdAt,t)>WAIT_DAYS);
+    b.live=b.ps.filter(p=>p.status!=="แพ้/ยกเลิก").length;
+    b.cur=b.ps.filter(p=>(p.createdAt||"").slice(0,7)===ym);
+    b.prev=b.ps.filter(p=>(p.createdAt||"").slice(0,7)===pv);
+    b.last=b.ps.length?Math.min(...b.ps.map(p=>daysBetween(p.createdAt,t))):null;
+  });
+  return out.filter(b=>!cf.sup||b.sup===cf.sup);
+}
+const csCell=(a,col)=>a.length?`<td class="num"><b style="color:${col||"inherit"}">${a.length}</b><i>${fmt(vsum(a))}</i></td>`:`<td class="num cs-z">–</td>`;
+function csDelta(c,p,tag){tag=tag||"td";const dn=c.length-p.length,dv=vsum(c)-vsum(p);
+  if(!dn&&!dv)return `<${tag} class="num cs-z">0</${tag}>`; const u=dv>0||(dv===0&&dn>0);
+  return `<${tag} class="num ${u?"cs-up":"cs-dn"}"><b>${u?"▲":"▼"} ${Math.abs(dn)}</b><i>${dv>=0?"+":"-"}${fmt(Math.abs(dv))}</i></${tag}>`;}
+function csChg(c,p,u){const d=c-p,pc=p?Math.round(d/p*100):null;
+  return d>0?`<span class="cs-up">▲ ${fmt(d)}${u}${pc!==null?` (+${pc}%)`:""}</span> จากเดือนก่อน`:d<0?`<span class="cs-dn">▼ ${fmt(-d)}${u} (${pc}%)</span> จากเดือนก่อน`:"เท่าเดือนก่อน";}
+/* สีพื้นช่อง 3 ระดับ (น้อย/กลาง/มาก) ตามจำนวนงานเทียบค่าสูงสุดในห้าง */
+const CS_RGB={open:["29,99,201","#123E86"],sum:["46,49,146","#14175A"],win:["18,161,80","#0B5A2C"],lost:["227,20,27","#8E0F14"],nw:["46,49,146","#14175A"]};
+function csHeat(a,max,key,extra){
+  if(!a.length) return `<td class="num cs-z">–</td>`;
+  const [rgb,tx]=CS_RGB[key]; let bg="";
+  if(max){const r=a.length/max; bg=`background:rgba(${rgb},${r>.66?.26:r>.33?.17:.09})`;}
+  return `<td class="num" style="${bg}"><b style="color:${tx}">${a.length}${extra||""}</b><i style="color:${tx};opacity:.7">${fmt(vsum(a))}</i></td>`;
+}
+function csMax(B){const m=f=>Math.max(1,...B.map(b=>f(b).length));
+  return {s:[0,1,2].map(i=>m(b=>b.s[i])),g:[0,1,2].map(i=>m(b=>b.g[i])),prev:m(b=>b.prev),cur:m(b=>b.cur)};}
+function csStatusCells(b,H){
+  const w=b.waitOld.length;
+  let wait;
+  if(w&&H) wait=`<td class="num" style="background:rgba(224,138,0,.22)" title="ค้างรออนุมัติเกิน ${WAIT_DAYS} วัน ${w} งาน"><b style="color:#7A4A00">${b.s[2].length} <span class="cs-wn">⏰${w}</span></b><i style="color:#7A4A00;opacity:.75">${fmt(vsum(b.s[2]))}</i></td>`;
+  else wait=csHeat(b.s[2],H&&H.s[2],"open");
+  return csHeat(b.s[0],H&&H.s[0],"open")+csHeat(b.s[1],H&&H.s[1],"open")+wait+csHeat(b.g[0],H&&H.g[0],"sum")
+    +`<td class="cs-gap"></td>`+csHeat(b.g[1],H&&H.g[1],"win")+csHeat(b.g[2],H&&H.g[2],"lost");
+}
+function csDeltaH(c,p){const dn=c.length-p.length,dv=vsum(c)-vsum(p);
+  if(!dn&&!dv)return `<td class="num cs-z">0</td>`; const u=dv>0||(dv===0&&dn>0);
+  return `<td class="num ${u?"cs-up":"cs-dn"}" style="background:${u?"rgba(18,161,80,.10)":"rgba(227,20,27,.08)"}"><b>${u?"▲":"▼"} ${Math.abs(dn)}</b><i>${dv>=0?"+":"−"}${fmt(Math.abs(dv))}</i></td>`;}
+const csLast=d=>d===null?`<b style="font-size:13px">ไม่เคยบันทึก</b>`:`<b>${d}</b><i>วันก่อน</i>`;
+function renderChain(){
+  if(!cf.ym) cf.ym=today().slice(0,7);
+  const months=[];{const d=pd(today().slice(0,7)+"-01");for(let i=0;i<12;i++){months.push(ymd(d).slice(0,7));d.setMonth(d.getMonth()-1);}}
+  const sups=[...new Set(Object.values(MASTER).flatMap(c=>Object.values(c).map(b=>b.s)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"th"));
+  $("#app").innerHTML=`<div class="card"><div class="cs-f">
+    <div><label for="csC">ห้าง</label><select id="csC"><option value="">ทุกห้าง</option>${Object.keys(CHAINS).map(c=>`<option ${cf.chain===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+    <div><label for="csM">เดือน</label><select id="csM">${months.map(m=>`<option value="${m}" ${cf.ym===m?"selected":""}>${thMonth(m)} เทียบ ${thMonth(prevYm(m))}</option>`).join("")}</select></div>
+    <div><label for="csS">ซุป</label><select id="csS"><option value="">ทุกซุป</option>${sups.map(s=>`<option ${cf.sup===s?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+    <div><label for="csV">แสดงสาขา</label><select id="csV"><option value="all">ทุกสาขา</option><option value="miss" ${cf.view==="miss"?"selected":""}>เฉพาะที่ไม่มีงาน</option></select></div>
+  </div></div><div class="kpis" id="csK"></div><div id="csB"></div>`;
+  $("#csC").onchange=e=>{cf.chain=e.target.value;cf.sel=null;cf.sk="";renderChain();};
+  $("#csM").onchange=e=>{cf.ym=e.target.value;cf.sel=null;renderChain();};
+  $("#csS").onchange=e=>{cf.sup=e.target.value;cf.sel=null;renderChain();};
+  $("#csV").onchange=e=>{cf.view=e.target.value;cf.sel=null;renderChain();};
+  const all=csBranches();
+  cf.chain?csDrawChain(all.filter(b=>b.chain===cf.chain)):csDrawAll(all);
+}
+function csKpis(B,extra){
+  const miss=B.filter(b=>!b.live).length, C=B.flatMap(b=>b.cur), P=B.flatMap(b=>b.prev), m=mShort(cf.ym);
+  $("#csK").innerHTML=[
+    ["สาขาที่ไม่มีงาน",`<span style="color:var(--bad)">${fmt(miss)}</span><span class="u">/ ${fmt(B.length)} สาขา</span>`,extra],
+    ["งานใหม่ "+m,`${fmt(C.length)}<span class="u">งาน</span>`,csChg(C.length,P.length," งาน")],
+    ["มูลค่างานใหม่ "+m,fmtM(vsum(C)),csChg(vsum(C),vsum(P),"")],
+    ["กำลังตาม",fmtM(vsum(B.flatMap(b=>b.g[0]))),`ปิดได้ <b style="color:var(--ok)">${fmt(vsum(B.flatMap(b=>b.g[1])))}</b> บาท`]
+  ].map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");
+}
+function csDrawAll(all){
+  const quiet=all.filter(b=>b.live&&b.last>30).length;
+  csKpis(all,quiet?`<span class="cs-dn">เงียบเกิน 30 วันอีก ${fmt(quiet)} สาขา</span>`:"ไม่นับงานที่แพ้/ยกเลิก");
+  const pm=mShort(prevYm(cf.ym)), cm=mShort(cf.ym);
+  const rows=Object.keys(CHAINS).map(c=>{const B=all.filter(b=>b.chain===c);if(!B.length)return null;
+    return {c,n:B.length,has:B.filter(b=>b.live).length,cur:B.flatMap(b=>b.cur),prev:B.flatMap(b=>b.prev)};}).filter(Boolean).sort(csCmp(CS_SKA[cf.ska]||CS_SKA.miss,cf.sda));
+  $("#csB").innerHTML=`<div class="card"><div class="flex" style="margin-bottom:14px"><h2 style="margin:0;flex:1">ความครอบคลุมรายห้าง</h2>
+    <button class="sm cs-line" id="csLine">📋 คัดลอกสรุปส่ง LINE</button><button class="sm" id="csX">⬇️ Export Excel</button></div>
+    <div class="cs-wrap"><table class="cs-t" style="min-width:760px"><thead><tr>${csTh("ห้าง","name",cf.ska,cf.sda,"")}${csTh("สาขา","n",cf.ska,cf.sda)}${csTh("มีงาน","has",cf.ska,cf.sda)}${csTh("ไม่มีงาน","miss",cf.ska,cf.sda)}${csTh("ครอบคลุม","pct",cf.ska,cf.sda,"",'style="width:22%"')}${csTh("งานใหม่ "+pm,"prev",cf.ska,cf.sda)}${csTh(cm,"cur",cf.ska,cf.sda,"num cs-cm")}${csTh("+/-","d",cf.ska,cf.sda)}</tr></thead><tbody>
+    ${rows.map(r=>{const p=r.has/r.n*100;return `<tr class="cs-r" data-c="${esc(r.c)}"><td><b>${esc(r.c)}</b></td><td class="num">${fmt(r.n)}</td><td class="num" style="color:var(--ok);font-weight:600">${fmt(r.has)}</td><td class="num" style="color:var(--bad);font-weight:600">${fmt(r.n-r.has)}</td>
+      <td><div class="flex" style="flex-wrap:nowrap"><div class="cs-bar"><i style="width:${p}%"></i></div><span class="mute" style="width:40px;text-align:right">${p.toFixed(0)}%</span></div></td>${csCell(r.prev)}${csCell(r.cur)}${csDelta(r.cur,r.prev)}</tr>`;}).join("")}
+    </tbody></table></div><p class="mute" style="margin:10px 0 0">แตะหัวคอลัมน์เพื่อเรียง มาก→น้อย / น้อย→มาก · แตะแถวเพื่อดูรายสาขา · ตัวบน = จำนวนงาน ตัวล่าง = บาท</p></div>`;
+  document.querySelectorAll("tr[data-c]").forEach(tr=>tr.onclick=()=>{cf.chain=tr.dataset.c;cf.sel=null;renderChain();window.scrollTo({top:0,behavior:"smooth"});});
+  csBindSort("#csB","ska","sda",()=>csDrawAll(all));
+  $("#csLine").onclick=()=>csCopy(csLineText(all,"ทุกห้าง",rows));
+  $("#csX").onclick=()=>csExport(all);
+}
+function csDrawChain(B){
+  const quiet=B.filter(b=>b.live&&b.last>30).length;
+  csKpis(B,quiet?`<span class="cs-dn">เงียบเกิน 30 วันอีก ${fmt(quiet)} สาขา</span>`:"ไม่นับงานที่แพ้/ยกเลิก");
+  const dflt=(a,b)=>(a.live?1:0)-(b.live?1:0)||(vsum(a.cur)-vsum(a.prev))-(vsum(b.cur)-vsum(b.prev))||a.branch.localeCompare(b.branch,"th");
+  const R=B.filter(b=>cf.view==="all"||!b.live).sort(CS_SK[cf.sk]?((a,b)=>csCmp(CS_SK[cf.sk],cf.sd)(a,b)||a.branch.localeCompare(b.branch,"th")):dflt);
+  const pm=mShort(prevYm(cf.ym)), cm=mShort(cf.ym), T=CG.map((_,i)=>B.flatMap(b=>b.g[i])), C=B.flatMap(b=>b.cur), P=B.flatMap(b=>b.prev);
+  const projList=b=>{const ps=cf.pc?b.ps.filter(p=>p.pcName===cf.pc):b.ps; return ps.length?`<div class="cs-pl">${ps.slice().sort((x,y)=>(y.createdAt||"").localeCompare(x.createdAt||"")).map(p=>`<div class="cs-pj" data-id="${esc(p.id)}"><div style="flex:1;min-width:0"><b style="font-weight:500">${esc(p.name)}</b>${(p.createdAt||"").slice(0,7)===cf.ym?`<span class="cs-new">ใหม่ ${cm}</span>`:""}<div class="mute" style="font-size:12px">${esc(p.pcName)}${p.contact?" · "+esc(p.contact):""} · บันทึก ${thDate(p.createdAt)}</div></div>${badge(p.status)}<b class="cs-pv">${fmt(p.value)}</b></div>`).join("")}</div>`
+    :cf.pc?`<p class="mute" style="margin:8px 0 0">👤 ${esc(cf.pc)} ยังไม่มีงานบันทึกในสาขานี้</p>`:`<p class="mute" style="margin:8px 0 0">สาขานี้ยังไม่มีงานโครงการ · ติดต่อซุป ${esc(b.sup||"-")} ${b.tel?`(${esc(b.tel)})`:""} เพื่อกระตุ้น PC</p>`;};
+  const sub=b=>`ซุป ${esc(b.sup||"-")} · 👤 PC ${b.pcs.length} คน`;
+  const pcList=b=>{const names=[...new Set(b.pcs.concat(b.ps.map(p=>p.pcName)).filter(Boolean))];
+    return `<div class="cs-pcs"><span class="mute">PC ในสาขา (${names.length}) :</span>${names.map(n=>{const k=b.ps.filter(p=>p.pcName===n).length;
+      return `<span class="cs-pc ${k?"":"none"} ${cf.pc===n?"on":""}" data-pc="${esc(n)}" title="แตะเพื่อดูเฉพาะงานของ PC คนนี้">👤 ${esc(n)} <b>${k?k+" งาน":"ยังไม่มีงาน"}</b></span>`;}).join("")}${cf.pc?`<span class="cs-pc all" data-pc="">✕ ดูทุกคน</span>`:""}${b.tel?`<span class="mute" style="margin-left:auto">โทรซุป ${esc(b.tel)}</span>`:""}</div>`;};
+  const H=csMax(B);
+  const desk=R.map((b,i)=>{const open=cf.sel===b.chain+"|"+b.branch;
+    return `<tr class="cs-r ${open?"sel":""}" data-i="${i}"><td><div class="cs-bn"><span class="cs-chev">›</span>${esc(b.branch)}${b.live?"":`<span class="cs-none">ไม่มีงาน</span>`}</div><div class="cs-sub">${sub(b)}</div></td>
+      ${csStatusCells(b,H)}<td class="cs-gap"></td>${csHeat(b.prev,H.prev,"nw")}${csHeat(b.cur,H.cur,"nw")}${csDeltaH(b.cur,b.prev)}<td class="cs-gap"></td>
+      <td class="num ${b.last===null||b.last>30?"cs-dn":""}" style="${b.last===null||b.last>30?"background:rgba(227,20,27,.07)":""}">${csLast(b.last)}</td></tr>${open?`<tr class="cs-det"><td colspan="14">${pcList(b)}${projList(b)}</td></tr>`:""}`;}).join("")
+    ||`<tr><td colspan="14" class="mute">ทุกสาขามีงานแล้ว 🎉</td></tr>`;
+  const mob=R.map((b,i)=>{const open=cf.sel===b.chain+"|"+b.branch, dn=b.cur.length-b.prev.length;
+    return `<div class="cs-mc ${open?"sel":""}" data-i="${i}"><div class="flex" style="flex-wrap:nowrap"><b style="flex:1">${esc(b.branch)}</b>${b.live?"":`<span class="cs-none">ไม่มีงาน</span>`}</div><div class="cs-sub">${sub(b)}</div>
+      ${b.ps.length?`<div class="cs-gp">${CG.map((g,j)=>`<div><span class="dot" style="background:${g[1]}"></span>${g[0]}<b style="color:${b.g[j].length?g[1]:"#C3C7D9"}">${b.g[j].length?b.g[j].length+" · "+kfmt(vsum(b.g[j])):"–"}</b></div>`).join("")}</div>`:""}
+      <div class="flex" style="margin-top:6px;font-size:12.5px;flex-wrap:nowrap"><span style="flex:1">ใหม่ ${cm} ${b.cur.length}${dn?` <span class="${dn>0?"cs-up":"cs-dn"}">${dn>0?"▲":"▼"}${Math.abs(dn)}</span>`:""} <span class="mute">(${pm} ${b.prev.length})</span></span>
+      <span class="${b.last===null||b.last>30?"cs-dn":"mute"}">${b.last===null?"ไม่เคยบันทึกงาน":"งานล่าสุด "+b.last+" วันก่อน"}</span></div>${open?pcList(b)+projList(b):""}</div>`;}).join("")
+    ||`<p class="mute">ทุกสาขามีงานแล้ว 🎉</p>`;
+  $("#csB").innerHTML=`<div class="card"><div class="flex" style="margin-bottom:14px"><h2 style="margin:0;flex:1">งานรายสาขา · ${esc(cf.chain)} <span class="mute" style="font-weight:400">(${fmt(R.length)} สาขา)</span></h2>
+    <span class="mute cs-desk">ตัวบน = จำนวนงาน · ตัวล่าง = บาท · <span class="cs-waitk"></span> รออนุมัติค้างเกิน ${WAIT_DAYS} วัน</span><button class="sm cs-line" id="csLine">📋 คัดลอกสรุปส่ง LINE</button><button class="sm" id="csX">⬇️ Excel</button></div>
+    <div class="cs-desk cs-wrap"><table class="cs-t cs-fix"><colgroup><col><col style="width:86px"><col style="width:90px"><col style="width:90px"><col style="width:94px"><col style="width:10px"><col style="width:100px"><col style="width:90px"><col style="width:10px"><col style="width:96px"><col style="width:96px"><col style="width:104px"><col style="width:10px"><col style="width:92px"></colgroup><thead>
+      <tr><th class="cs-blank"></th><th colspan="4" class="cs-grp cs-go">กำลังตาม</th><th class="cs-gap"></th><th class="cs-grp cs-gw">ปิดได้</th><th class="cs-grp cs-gl">แพ้</th><th class="cs-gap"></th><th colspan="3" class="cs-grp cs-gn">งานใหม่ที่บันทึก</th><th class="cs-gap"></th><th class="cs-blank"></th></tr>
+      <tr>${csTh("สาขา · ซุป · จำนวน PC","name",cf.sk,cf.sd,"")}${[0,1,2].map(i=>csTh(`<span class="dot" style="background:${STATUSES[i].c}"></span>${STATUSES[i].k.replace("โครงการ","")}`,"s"+i,cf.sk,cf.sd)).join("")}${csTh("รวม","g0",cf.sk,cf.sd)}<th class="cs-gap"></th>${csTh("สั่ง+ส่งมอบ","g1",cf.sk,cf.sd)}${csTh("แพ้/ยกเลิก","g2",cf.sk,cf.sd)}<th class="cs-gap"></th>${csTh(pm,"prev",cf.sk,cf.sd)}${csTh(cm,"cur",cf.sk,cf.sd,"num cs-cm")}${csTh("+/-","d",cf.sk,cf.sd)}<th class="cs-gap"></th>${csTh("งานล่าสุด","last",cf.sk,cf.sd)}</tr>
+    </thead><tbody>${desk}</tbody>
+    <tfoot><tr><td>รวม ${fmt(B.length)} สาขา</td>${csStatusCells({s:STATUSES.map(x=>B.flatMap(b=>b.s[STATUSES.indexOf(x)])),g:T,waitOld:[]})}<td class="cs-gap"></td>${csHeat(P,0,"nw")}${csHeat(C,0,"nw")}${csDeltaH(C,P)}<td class="cs-gap"></td><td></td></tr></tfoot></table></div>
+    <div class="cs-mob"><select id="csMs" style="margin-bottom:10px">${[["","เรียง: ไม่มีงานขึ้นก่อน (เริ่มต้น)"],["g0:desc","กำลังตาม มาก→น้อย"],["g0:asc","กำลังตาม น้อย→มาก"],["g1:desc","ปิดได้ มาก→น้อย"],["cur:desc",`งานใหม่ ${cm} มาก→น้อย`],["d:asc","งานใหม่ลดลงมากสุดก่อน"],["d:desc","งานใหม่เพิ่มขึ้นมากสุดก่อน"],["last:desc","ไม่ได้บันทึกนานสุดก่อน"],["name:asc","ชื่อสาขา ก→ฮ"]].map(([v,t])=>`<option value="${v}" ${(cf.sk?cf.sk+":"+cf.sd:"")===v?"selected":""}>${t}</option>`).join("")}</select>${mob}</div>
+    <p class="mute" style="margin:10px 0 0">แตะหัวคอลัมน์เพื่อเรียง มาก→น้อย / แตะซ้ำ น้อย→มาก ${cf.sk?`<a href="#" id="csRs">· กลับไปเรียงแบบเริ่มต้น</a>`:"(ตอนนี้: สาขาไม่มีงาน และงานใหม่ลดลงมากที่สุดขึ้นก่อน)"} · แตะสาขาเพื่อกางดู PC และรายการงาน</p></div>`;
+  csBindSort("#csB","sk","sd",()=>csDrawChain(B));
+  const rs=$("#csRs"); if(rs)rs.onclick=e=>{e.preventDefault();cf.sk="";csDrawChain(B);};
+  const ms=$("#csMs"); if(ms)ms.onchange=()=>{const [k,d]=ms.value.split(":");cf.sk=k;cf.sd=d||"desc";csDrawChain(B);};
+  document.querySelectorAll("#csB [data-i]").forEach(el=>el.onclick=e=>{ if(e.target.closest(".cs-pj"))return; const b=R[+el.dataset.i],k=b.chain+"|"+b.branch; cf.sel=cf.sel===k?null:k; cf.pc=""; csDrawChain(B); });
+  document.querySelectorAll("#csB .cs-pj").forEach(el=>el.onclick=e=>{e.stopPropagation();showDetail(el.dataset.id);});
+  document.querySelectorAll("#csB .cs-pc").forEach(el=>el.onclick=e=>{e.stopPropagation();const n=el.dataset.pc;cf.pc=(n&&cf.pc!==n)?n:"";csDrawChain(B);});
+  $("#csLine").onclick=()=>csCopy(csLineText(B,cf.chain));
+  $("#csX").onclick=()=>csExport(B);
+}
+function csLineText(B,title,chainRows){
+  const C=B.flatMap(b=>b.cur),P=B.flatMap(b=>b.prev),miss=B.filter(b=>!b.live),dn=C.length-P.length;
+  let t=`📊 สรุปงานโครงการ ${title} · ${thMonth(cf.ym)}${cf.sup?" · ซุป"+cf.sup:""}\nงานใหม่ ${fmt(C.length)} งาน · ${fmt(vsum(C))} บาท (${dn>=0?"▲":"▼"}${Math.abs(dn)} งาน จาก ${mShort(prevYm(cf.ym))})\nกำลังตาม ${fmt(vsum(B.flatMap(b=>b.g[0])))} บาท · ปิดได้ ${fmt(vsum(B.flatMap(b=>b.g[1])))} บาท\n\n⚠️ สาขาที่ยังไม่มีงาน ${fmt(miss.length)} / ${fmt(B.length)} สาขา`;
+  if(chainRows) t+="\n"+chainRows.filter(r=>r.n-r.has).map(r=>`• ${r.c}: ${r.n-r.has} สาขา`).join("\n");
+  else { const L=miss.slice(0,40); t+="\n"+L.map(b=>`• ${b.branch} (ซุป${(b.sup||"-").split(" ")[0]})`).join("\n")+(miss.length>L.length?`\n…และอีก ${miss.length-L.length} สาขา`:""); }
+  return t;
+}
+function csCopy(t){
+  const ok=()=>toast("คัดลอกแล้ว วางในกลุ่ม LINE ได้เลย ✅");
+  const fb=()=>{openModal(`<div class="flex"><h2 style="margin:0;flex:1">ข้อความสรุป</h2><button class="sm" onclick="closeModal()">✕</button></div><p class="mute">คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก</p><textarea id="csTx" style="min-height:260px">${esc(t)}</textarea>`);const x=$("#csTx");x.focus();x.select();};
+  try{ navigator.clipboard.writeText(t).then(ok,fb); }catch(e){ fb(); }
+}
+function csExport(B){
+  if(typeof XLSX==="undefined")return toast("โหลดตัว Export ไม่สำเร็จ");
+  const pm=thMonth(prevYm(cf.ym)), cm=thMonth(cf.ym);
+  const rows=B.map(b=>({"ห้าง":b.chain,"สาขา":b.branch,"ซุป":b.sup,"เบอร์ซุป":b.tel,"PC":b.pcs.join(", "),"สถานะสาขา":b.live?"มีงาน":"ไม่มีงาน",
+    "กำลังตาม (งาน)":b.g[0].length,"กำลังตาม (บาท)":vsum(b.g[0]),"ปิดได้ (งาน)":b.g[1].length,"ปิดได้ (บาท)":vsum(b.g[1]),"แพ้/ยกเลิก (งาน)":b.g[2].length,"แพ้/ยกเลิก (บาท)":vsum(b.g[2]),
+    ...Object.fromEntries(STATUSES.flatMap((x,i)=>[[x.k+" (งาน)",b.s[i].length],[x.k+" (บาท)",vsum(b.s[i])]])),[`รออนุมัติค้างเกิน ${WAIT_DAYS} วัน (งาน)`]:b.waitOld.length,
+    [`งานใหม่ ${pm} (งาน)`]:b.prev.length,[`งานใหม่ ${pm} (บาท)`]:vsum(b.prev),[`งานใหม่ ${cm} (งาน)`]:b.cur.length,[`งานใหม่ ${cm} (บาท)`]:vsum(b.cur),
+    "ผลต่าง (งาน)":b.cur.length-b.prev.length,"ผลต่าง (บาท)":vsum(b.cur)-vsum(b.prev),"งานล่าสุด (วันก่อน)":b.last===null?"ไม่เคยบันทึก":b.last}));
+  try{const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"สรุปรายสาขา");
+    XLSX.writeFile(wb,`Beger_Branch_Summary_${cf.chain||"All"}_${cf.ym}.xlsx`);toast("ดาวน์โหลด Excel แล้ว");}
+  catch(e){const tsv=[Object.keys(rows[0]||{}).join("\t")].concat(rows.map(r=>Object.values(r).join("\t"))).join("\n");
+    navigator.clipboard.writeText(tsv).then(()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้ → คัดลอกตารางแล้ว วางใน Excel ได้เลย"),()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้"));}
 }
 
 /* ================= Export ================= */
