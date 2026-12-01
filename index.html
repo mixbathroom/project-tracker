@@ -240,9 +240,10 @@ nav .mute{color:#C9CBF0!important}
 .cs-det td{background:#FAFBFE;padding:4px 16px 12px 28px}
 .cs-pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:0 28px}
 .cs-pj{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);font-size:14px;cursor:pointer;border-radius:8px}
-.cs-pj{background:#F6F7FC;border:none!important;border-radius:14px;padding:11px 36px 11px 14px!important;margin-top:8px;position:relative;transition:background .12s}
-.cs-pj::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:24px;color:#9AA0C4}
-.cs-pj:hover,.cs-pj:active{background:#ECEDFA}
+.cs-pj{background:#DEE1F3;border:none!important;border-radius:14px;padding:11px 36px 11px 14px!important;margin-top:8px;position:relative;transition:background .12s}
+.cs-pj::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:24px;color:#6E75B8}
+.cs-pj .badge{background:#fff!important}
+.cs-pj:hover,.cs-pj:active{background:#D0D4EE}
 .cs-det .cs-pl{gap:0 12px}
 .cs-pv{width:90px;text-align:right;white-space:nowrap}
 .cs-new{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#FFF3D6;color:#8a5a00;margin-left:6px}
@@ -419,7 +420,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.3.0";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.3.1";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -601,7 +602,7 @@ function renderLogin(){
     view=user.role==="admin"?"dash":"form"; boot();
   };
 }
-$("#btnLogout").onclick=()=>{user=null;Store.synced=false;try{sessionStorage.removeItem("beger_pt_user");}catch(e){}renderLogin();};
+$("#btnLogout").onclick=()=>{backStack=[];user=null;Store.synced=false;try{sessionStorage.removeItem("beger_pt_user");}catch(e){}renderLogin();};
 
 async function boot(){
   const hv=$("#hdrVer"); if(hv) hv.textContent=APP_VERSION;
@@ -615,7 +616,8 @@ async function boot(){
   $("#nav").style.display="flex";
   $("#nav").innerHTML=tabs.map(([k,ic,t,ts])=>`<button data-v="${k}" class="${view===k?"on":""}"><span class="ic">${ic}</span><span class="tl">${t}</span><span class="ts">${ts}</span>${k==="follow"&&followList().length?`<span class="nb">${fmt(followList().length)}</span>`:""}</button>`).join("");
   $("#nav").insertAdjacentHTML("beforeend",`<button id="btnSync" style="margin-left:auto" title="ดึงข้อมูลล่าสุดจากเซิร์ฟเวอร์"><span class="ic">🔄</span><span class="tl">รีเฟรช <span class="mute" style="font-weight:400">${Store.lastSyncAt?Store.lastSyncAt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}):""}</span></span><span class="ts">รีเฟรช</span></button>`);
-  document.querySelectorAll("#nav button[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;boot();});
+  document.querySelectorAll("#nav button[data-v]").forEach(b=>b.onclick=()=>goView(b.dataset.v));
+  backArm();
   $("#btnSync").onclick=$("#btnSyncH").onclick=()=>doSync(true);
   $("#app").style.maxWidth=view==="chain"?"1380px":"";
   ({form:renderForm,list:renderList,follow:renderFollow,dash:renderDash,chain:renderChain})[view]();
@@ -774,7 +776,7 @@ function showDetail(id){
       $("#dLost").outerHTML=`<select id="dLr" style="width:auto">${LOST_REASONS.map(r=>`<option>${r}</option>`).join("")}</select><button id="dLrGo">ยืนยัน</button>`;
       $("#dLrGo").onclick=()=>upd({status:"แพ้/ยกเลิก",lostReason:$("#dLr").value,history:p.history.concat([{at:today(),status:"แพ้/ยกเลิก",by:user.name}])},"บันทึกแล้ว");
     };
-    $("#dEdit").onclick=()=>{closeModal();view="form";$("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==="form"));renderForm(p);};
+    $("#dEdit").onclick=()=>{closeModal();if(view!=="form")backStack.push(view);view="form";$("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==="form"));renderForm(p);};
     $("#dDel").onclick=()=>{ if($("#dDel").dataset.c){$("#dDel").disabled=true; Store.del(p.id).then(()=>{toast("ลบแล้ว");closeModal();boot();}).catch(()=>{$("#dDel").disabled=false;toast("ลบไม่สำเร็จ ลองใหม่อีกครั้ง");});} else {$("#dDel").dataset.c=1;$("#dDel").textContent="กดอีกครั้งเพื่อยืนยันลบ";} };
   }
   $("#dCmGo").onclick=()=>{const t=$("#dCm").value.trim();if(!t)return;upd({comments:(p.comments||[]).concat([{at:today(),by:user.name,text:t}])},"ส่งความคิดเห็นแล้ว");};
@@ -1053,6 +1055,25 @@ function exportXls(){
     navigator.clipboard.writeText(tsv).then(()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้ → คัดลอกตารางแล้ว วางใน Excel ได้เลย"),()=>toast("ดาวน์โหลดไม่ได้ในหน้านี้"));
   }
 }
+
+/* ================= ปัดย้อนกลับ / ปุ่ม Back ภายในแอป =================
+   ปัดขวา (หรือกด Back) จะ: ปิดหน้าต่างรายละเอียด → หุบสาขาที่กางอยู่ → กลับแท็บก่อนหน้า → กลับหน้าแรก
+   ถึงหน้าแรกแล้วปัดอีกครั้งจึงออกจากแอป */
+let backStack=[], backArmed=false, exitWarn=0;
+function goView(v){ if(v!==view){ backStack.push(view); if(backStack.length>20)backStack.shift(); } view=v; boot(); }
+function backArm(){ if(!backArmed){ try{history.pushState({pt:1},"");backArmed=true;}catch(e){} } }
+window.addEventListener("popstate",()=>{
+  backArmed=false;
+  if(!user) return;                                   // หน้าล็อกอิน: ปล่อยออกตามปกติ
+  const home=user.role==="admin"?"dash":"form";
+  if($("#modal").classList.contains("show")){ closeModal(); }
+  else if(view==="chain"&&cf.sel){ cf.sel=null; cf.pc=""; renderChain(); }
+  else if(backStack.length){ view=backStack.pop(); boot(); }
+  else if(view!==home){ view=home; boot(); }
+  else if(Date.now()-exitWarn>2500){ exitWarn=Date.now(); toast("ปัดย้อนกลับอีกครั้งเพื่อออกจากแอป"); }
+  else return;                                        // ปัดซ้ำภายใน 2.5 วินาที → ออกจากแอป
+  backArm();
+});
 
 /* ================= ดึงข้อมูลล่าสุด ================= */
 let syncing=false;
