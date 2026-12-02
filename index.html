@@ -353,6 +353,9 @@ nav .mute{color:#C9CBF0!important}
   .cs-mc .cs-pj>div:first-child{grid-area:i}.cs-mc .cs-pj>.badge{grid-area:s;justify-self:end}
   .cs-mc .cs-pj>.cs-pv{grid-area:v;width:auto!important;font-size:15.5px}
 }
+/* ===== จดจำการเข้าสู่ระบบ ===== */
+.lg .lg-rem{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:#C9CBF0;font-size:13.5px;cursor:pointer;user-select:none}
+.lg .lg-rem input{width:20px;height:20px;margin:0;accent-color:#8E92F0;flex:0 0 auto}
 /* ===== แอป (PWA) ===== */
 #btnSyncH{display:none;padding:6px 10px;font-size:15px;line-height:1}
 #btnSyncH.spin{animation:spin 1s linear infinite}
@@ -420,7 +423,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.3.1";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.4.0";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -550,7 +553,16 @@ const pcKey=(c,b,n)=>c+"|"+b+"|"+n;
 
 /* ================= Session ================= */
 let user=null, view="form", data=[], filt={q:"",chain:"",status:"",pc:"",sup:"",open:"open"};
+/* ---- จดจำการเข้าสู่ระบบในเครื่องนี้ 30 วัน (นับจากการใช้งานครั้งล่าสุด) ---- */
+const REMEMBER_KEY="beger_pt_remember", REMEMBER_DAYS=30;
+const pinMark=()=>{let h=7;for(const c of ADMIN_PIN)h=(h*31+c.charCodeAt(0))%1000003;return h;}; // เปลี่ยน PIN → ทีม Sales ทุกเครื่องต้องใส่ใหม่
+function rememberSave(u){ try{localStorage.setItem(REMEMBER_KEY,JSON.stringify({u,exp:Date.now()+REMEMBER_DAYS*864e5,pm:pinMark()}));}catch(e){} }
+function rememberLoad(){ try{ const r=JSON.parse(localStorage.getItem(REMEMBER_KEY)||"null");
+  if(!r||!r.u||Date.now()>r.exp||(r.u.role==="admin"&&r.pm!==pinMark())){ localStorage.removeItem(REMEMBER_KEY); return null; }
+  rememberSave(r.u); return r.u; }catch(e){ return null; } }        // ใช้งานอยู่ → ต่ออายุอีก 30 วัน
+function rememberClear(){ try{localStorage.removeItem(REMEMBER_KEY);}catch(e){} }
 try{ user=JSON.parse(sessionStorage.getItem("beger_pt_user")||"null"); }catch(e){}
+if(!user) user=rememberLoad(); else if(localStorage.getItem(REMEMBER_KEY)) rememberSave(user);
 if(user&&user.role==="admin") view="dash";
 
 function renderLogin(){
@@ -567,6 +579,7 @@ function renderLogin(){
         <div><label for="lgBranch">สาขา</label><input id="lgBranch" list="lgBrList" placeholder="พิมพ์ค้นหาสาขา" autocomplete="off"><datalist id="lgBrList"></datalist></div>
         <div><label for="lgName">ชื่อ PC</label><select id="lgName"><option value="">-- เลือกสาขาก่อน --</option></select></div></div>
       <div id="adFields" style="display:none"><div><label for="lgPin">PIN ทีมงาน</label><input id="lgPin" type="password" inputmode="numeric" placeholder="••••"></div></div>
+      <label class="lg-rem"><input type="checkbox" id="lgRem" checked> จดจำการเข้าสู่ระบบในเครื่องนี้ ${REMEMBER_DAYS} วัน</label>
       <button type="button" class="lg-go" id="lgGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span id="lgGoTxt">เข้าสู่ระบบ</span></button>
       <button type="button" class="lg-inst inst" id="lgInstall">📲 ติดตั้งเป็นแอปบนมือถือ</button>
     </div>
@@ -599,10 +612,11 @@ function renderLogin(){
       if(pin.value!==ADMIN_PIN){ pin.value=""; markField("#lgPin","PIN ไม่ถูกต้อง กรุณาลองใหม่"); pin.focus(); return toast("PIN ไม่ถูกต้อง"); }
       user={role,code:"ADMIN",name:"ทีม Sales"};}
     try{sessionStorage.setItem("beger_pt_user",JSON.stringify(user));}catch(e){}
+    if($("#lgRem").checked) rememberSave(user); else rememberClear();
     view=user.role==="admin"?"dash":"form"; boot();
   };
 }
-$("#btnLogout").onclick=()=>{backStack=[];user=null;Store.synced=false;try{sessionStorage.removeItem("beger_pt_user");}catch(e){}renderLogin();};
+$("#btnLogout").onclick=()=>{backStack=[];user=null;Store.synced=false;try{sessionStorage.removeItem("beger_pt_user");}catch(e){}rememberClear();renderLogin();};
 
 async function boot(){
   const hv=$("#hdrVer"); if(hv) hv.textContent=APP_VERSION;
@@ -1058,7 +1072,7 @@ function exportXls(){
 
 /* ================= ปัดย้อนกลับ / ปุ่ม Back ภายในแอป =================
    ปัดขวา (หรือกด Back) จะ: ปิดหน้าต่างรายละเอียด → หุบสาขาที่กางอยู่ → กลับแท็บก่อนหน้า → กลับหน้าแรก
-   ถึงหน้าแรกแล้วปัดอีกครั้งจึงออกจากแอป */
+   ถึงหน้าแรกแล้วปัดอีกก็ไม่ออกจากแอป (ออกได้ด้วยปุ่มโฮม / สลับแอปของมือถือ) */
 let backStack=[], backArmed=false, exitWarn=0;
 function goView(v){ if(v!==view){ backStack.push(view); if(backStack.length>20)backStack.shift(); } view=v; boot(); }
 function backArm(){ if(!backArmed){ try{history.pushState({pt:1},"");backArmed=true;}catch(e){} } }
@@ -1070,10 +1084,11 @@ window.addEventListener("popstate",()=>{
   else if(view==="chain"&&cf.sel){ cf.sel=null; cf.pc=""; renderChain(); }
   else if(backStack.length){ view=backStack.pop(); boot(); }
   else if(view!==home){ view=home; boot(); }
-  else if(Date.now()-exitWarn>2500){ exitWarn=Date.now(); toast("ปัดย้อนกลับอีกครั้งเพื่อออกจากแอป"); }
-  else return;                                        // ปัดซ้ำภายใน 2.5 วินาที → ออกจากแอป
-  backArm();
+  else if(Date.now()-exitWarn>2500){ exitWarn=Date.now(); toast("อยู่หน้าแรกแล้ว"); }
+  backArm();                                          // ตั้งกันไว้ใหม่ทุกครั้ง → ปัดกี่ครั้งก็ไม่ออกจากแอป
 });
+/* บางเบราว์เซอร์ข้ามตัวกันถ้าไม่ได้ตั้งหลังผู้ใช้แตะจอ → ตั้งซ้ำทุกครั้งที่แตะ */
+document.addEventListener("pointerdown",()=>{ if(user) backArm(); },{capture:true,passive:true});
 
 /* ================= ดึงข้อมูลล่าสุด ================= */
 let syncing=false;
