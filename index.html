@@ -423,7 +423,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.4.0";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.4.1";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -527,7 +527,7 @@ const thMonth=ym=>{const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","�
 const thDate=d=>d?pd(d).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"}):"-";
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2200);}
 function openModal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("show");}
-function closeModal(){$("#modal").classList.remove("show");}
+function closeModal(fromBack){ if(!$("#modal").classList.contains("show"))return; $("#modal").classList.remove("show"); if(!fromBack) navUndo(); }
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 
 function seed(){
@@ -754,6 +754,7 @@ function drawList(){
 }
 function showDetail(id){
   const p=data.find(x=>x.id===id); if(!p)return;
+  if(!$("#modal").classList.contains("show")) navPush();
   const canEdit=user.role==="admin"||p.pcCode===user.code;
   const idx=STATUSES.findIndex(s=>s.k===p.status);
   const next=STATUSES[idx+1]&&idx<4?STATUSES[idx+1].k:null;
@@ -790,7 +791,7 @@ function showDetail(id){
       $("#dLost").outerHTML=`<select id="dLr" style="width:auto">${LOST_REASONS.map(r=>`<option>${r}</option>`).join("")}</select><button id="dLrGo">ยืนยัน</button>`;
       $("#dLrGo").onclick=()=>upd({status:"แพ้/ยกเลิก",lostReason:$("#dLr").value,history:p.history.concat([{at:today(),status:"แพ้/ยกเลิก",by:user.name}])},"บันทึกแล้ว");
     };
-    $("#dEdit").onclick=()=>{closeModal();if(view!=="form")backStack.push(view);view="form";$("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==="form"));renderForm(p);};
+    $("#dEdit").onclick=()=>{closeModal();if(view!=="form"){backStack.push(view);navPush();}view="form";$("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==="form"));renderForm(p);};
     $("#dDel").onclick=()=>{ if($("#dDel").dataset.c){$("#dDel").disabled=true; Store.del(p.id).then(()=>{toast("ลบแล้ว");closeModal();boot();}).catch(()=>{$("#dDel").disabled=false;toast("ลบไม่สำเร็จ ลองใหม่อีกครั้ง");});} else {$("#dDel").dataset.c=1;$("#dDel").textContent="กดอีกครั้งเพื่อยืนยันลบ";} };
   }
   $("#dCmGo").onclick=()=>{const t=$("#dCm").value.trim();if(!t)return;upd({comments:(p.comments||[]).concat([{at:today(),by:user.name,text:t}])},"ส่งความคิดเห็นแล้ว");};
@@ -1022,7 +1023,7 @@ function csDrawChain(B){
   csBindSort("#csB","sk","sd",()=>csDrawChain(B));
   const rs=$("#csRs"); if(rs)rs.onclick=e=>{e.preventDefault();cf.sk="all";cf.sd="desc";csDrawChain(B);};
   const ms=$("#csMs"); if(ms)ms.onchange=()=>{const [k,d]=ms.value.split(":");cf.sk=k||"all";cf.sd=d||"desc";csDrawChain(B);};
-  document.querySelectorAll("#csB [data-i]").forEach(el=>el.onclick=e=>{ if(e.target.closest(".cs-pj"))return; const b=R[+el.dataset.i],k=b.chain+"|"+b.branch; cf.sel=cf.sel===k?null:k; cf.pc=""; csDrawChain(B); });
+  document.querySelectorAll("#csB [data-i]").forEach(el=>el.onclick=e=>{ if(e.target.closest(".cs-pj"))return; const b=R[+el.dataset.i],k=b.chain+"|"+b.branch; if(cf.sel===k){cf.sel=null;navUndo();}else{if(!cf.sel)navPush();cf.sel=k;} cf.pc=""; csDrawChain(B); });
   document.querySelectorAll("#csB .cs-pj").forEach(el=>el.onclick=e=>{e.stopPropagation();showDetail(el.dataset.id);});
   document.querySelectorAll("#csB .cs-pc").forEach(el=>el.onclick=e=>{e.stopPropagation();const n=el.dataset.pc;cf.pc=(n&&cf.pc!==n)?n:"";csDrawChain(B);});
   $("#csLine").onclick=()=>csCopy(csLineText(B,cf.chain));
@@ -1071,24 +1072,29 @@ function exportXls(){
 }
 
 /* ================= ปัดย้อนกลับ / ปุ่ม Back ภายในแอป =================
-   ปัดขวา (หรือกด Back) จะ: ปิดหน้าต่างรายละเอียด → หุบสาขาที่กางอยู่ → กลับแท็บก่อนหน้า → กลับหน้าแรก
-   ถึงหน้าแรกแล้วปัดอีกก็ไม่ออกจากแอป (ออกได้ด้วยปุ่มโฮม / สลับแอปของมือถือ) */
-let backStack=[], backArmed=false, exitWarn=0;
-function goView(v){ if(v!==view){ backStack.push(view); if(backStack.length>20)backStack.shift(); } view=v; boot(); }
-function backArm(){ if(!backArmed){ try{history.pushState({pt:1},"");backArmed=true;}catch(e){} } }
+   ทุกครั้งที่ "กดเข้าไปลึกขึ้น" (เปิดรายละเอียด · กางสาขา · เปลี่ยนแท็บ) จะจองขั้นย้อนกลับไว้ 1 ขั้น
+   ปัดย้อนกลับ 1 ครั้ง = ถอยออกมา 1 ขั้น: ปิดรายละเอียด → หุบสาขา → แท็บก่อนหน้า → หน้าแรก
+   ถึงหน้าแรกแล้วปัดอีกก็ไม่ออกจากแอป (ออกด้วยปุ่มโฮม / สลับแอปของมือถือ)
+   * จองตอนผู้ใช้แตะจอเสมอ เพราะ Chrome ข้ามขั้นที่หน้าเว็บสร้างเองโดยไม่มีการแตะ */
+let backStack=[], navDepth=0, navSkip=0, navWeak=false, exitWarn=0;
+function navPush(){ try{history.pushState({pt:++navDepth},"");}catch(e){} }
+function navUndo(){ if(navDepth>0){ navSkip++; navDepth--; try{history.back();}catch(e){} } }   // ปิดด้วยปุ่มในแอป → คืนขั้นที่จองไว้
+function goView(v){ if(v!==view){ backStack.push(view); if(backStack.length>20)backStack.shift(); navPush(); } view=v; boot(); }
+function backArm(){ if(navDepth<=0){ navPush(); } }                                            // ฐานกันออกจากแอปที่หน้าแรก
 window.addEventListener("popstate",()=>{
-  backArmed=false;
+  if(navSkip){ navSkip--; return; }                   // เกิดจาก navUndo เอง ไม่ต้องทำอะไร
+  navDepth=Math.max(0,navDepth-1);
   if(!user) return;                                   // หน้าล็อกอิน: ปล่อยออกตามปกติ
   const home=user.role==="admin"?"dash":"form";
-  if($("#modal").classList.contains("show")){ closeModal(); }
+  if($("#modal").classList.contains("show")){ closeModal(true); }
   else if(view==="chain"&&cf.sel){ cf.sel=null; cf.pc=""; renderChain(); }
   else if(backStack.length){ view=backStack.pop(); boot(); }
   else if(view!==home){ view=home; boot(); }
   else if(Date.now()-exitWarn>2500){ exitWarn=Date.now(); toast("อยู่หน้าแรกแล้ว"); }
-  backArm();                                          // ตั้งกันไว้ใหม่ทุกครั้ง → ปัดกี่ครั้งก็ไม่ออกจากแอป
+  if(navDepth<=0){ navPush(); navWeak=true; }         // หมดขั้นแล้ว → ตั้งฐานกันไว้ใหม่
 });
-/* บางเบราว์เซอร์ข้ามตัวกันถ้าไม่ได้ตั้งหลังผู้ใช้แตะจอ → ตั้งซ้ำทุกครั้งที่แตะ */
-document.addEventListener("pointerdown",()=>{ if(user) backArm(); },{capture:true,passive:true});
+/* ฐานที่ตั้งตอนไม่มีการแตะอาจถูก Chrome ข้าม → แตะจอครั้งถัดไปตั้งซ้ำให้ */
+document.addEventListener("pointerdown",()=>{ if(!user)return; if(navWeak){ navWeak=false; navPush(); } else backArm(); },{capture:true,passive:true});
 
 /* ================= ดึงข้อมูลล่าสุด ================= */
 let syncing=false;
