@@ -357,7 +357,7 @@ nav .mute{color:#C9CBF0!important}
 .cb{position:relative}
 .cb input{padding-right:42px!important}
 .cb-t{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none!important;background:none!important;box-shadow:none!important;font-size:16px;padding:8px 10px;color:var(--mute);line-height:1}
-.cb-p{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(22,25,63,.2);max-height:min(280px,45vh);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+.cb-p{overscroll-behavior:contain;touch-action:pan-y;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(22,25,63,.2);max-height:min(280px,45vh);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
 .cb-p.show{display:block}
 .cb-o{padding:12px 14px;font-size:15px;border-bottom:1px solid #F1F2F7;cursor:pointer;color:var(--ink)}
 .cb-o:last-child{border-bottom:none}
@@ -436,7 +436,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "721295560008",
   appId: "1:721295560008:web:e93eed848c29472732f77d"
 }; // ใส่ null เพื่อกลับไปโหมดทดลอง
-const APP_VERSION = "v1.4.4";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
+const APP_VERSION = "v1.4.5";  // เลขเวอร์ชัน แสดงที่ header และหน้า Login
 const ADMIN_PIN = "1234";     // PIN สำหรับทีม Sales / Key Account
 const STORE_KEY="beger_projects_v2";
 const STALE_DAYS = 7;         // โครงการไม่อัปเดตเกินกี่วันถือว่าต้องตาม
@@ -756,12 +756,14 @@ function combo(inp,getOpts,emptyMsg){
       :L.length?L.map(o=>`<div class="cb-o ${o===inp.value?"on":""}" data-v="${esc(o)}">${esc(o)}</div>`).join(""):`<div class="cb-e">ไม่พบ "${esc(inp.value)}"</div>`;
     pn.classList.add("show"); const on=pn.querySelector(".cb-o.on"); if(on)on.scrollIntoView({block:"nearest"});
   };
-  pn.addEventListener("pointerdown",e=>{ const o=e.target.closest(".cb-o"); if(!o)return; e.preventDefault();
+  // เลือกด้วย "click" (แตะแล้วยกนิ้ว) ไม่ใช่ตอนนิ้วแตะลง → ลากนิ้วเลื่อนรายการได้โดยไม่ถูกเลือกไปเอง
+  pn.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse") e.preventDefault(); });   // คอม: กันช่องค้นหาหลุดโฟกัส
+  pn.addEventListener("click",e=>{ const o=e.target.closest(".cb-o"); if(!o)return; e.preventDefault();
     inp.value=o.dataset.v; hide(); inp.dispatchEvent(new Event("input",{bubbles:true})); inp.dispatchEvent(new Event("change",{bubbles:true})); inp.blur(); });
   tg.addEventListener("pointerdown",e=>{ e.preventDefault(); pn.classList.contains("show")?hide():show(true); });
   inp.addEventListener("focus",()=>show(true));
   inp.addEventListener("input",e=>{ if(e.isTrusted) show(false); });
-  inp.addEventListener("keydown",e=>{ if(e.key==="Escape")hide(); if(e.key==="Enter"&&pn.classList.contains("show")){const f=pn.querySelector(".cb-o");if(f){e.preventDefault();e.stopPropagation();f.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));}} });
+  inp.addEventListener("keydown",e=>{ if(e.key==="Escape")hide(); if(e.key==="Enter"&&pn.classList.contains("show")){const f=pn.querySelector(".cb-o");if(f){e.preventDefault();e.stopPropagation();f.click();}} });
   document.addEventListener("pointerdown",e=>{ if(!wrap.contains(e.target))hide(); });
 }
 function markField(id,msg){
